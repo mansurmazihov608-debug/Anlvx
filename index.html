@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anlvx Shop | Official</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="welcome-logo">ANLVX</h1>
+            <div class="quote-container">
+                <p class="quote">«Even God can bleed»</p>
+                <span class="quote-author">— NinjaKilla212</span>
+            </div>
+            <button id="go-button">GO</button>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        <header>
+            <div class="logo">ANLVX SHOP</div>
+            <nav>
+                <button class="nav-link" id="btn-col-1">Collection I</button>
+                <button class="nav-link" id="btn-col-2">Collection II</button>
+                <button class="nav-link" id="btn-col-3">Collection III</button>
+                <button class="nav-link" id="btn-col-4">Collection IV</button>
+                <button class="nav-link" id="btn-col-5">Collection V</button>
+            </nav>
+            <div class="nav-right">
+                <button id="sound-toggle" class="sound-btn">SOUND: ON</button>
+                <button id="cart-trigger">CART (<span id="cart-count">0</span>)</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Anlvx.</h1>
+            <p class="tagline">Curated Luxury. Essential Style.</p>
+        </section>
+
+        <main>
+            <div class="collection-title">
+                <h2 id="current-collection-name">Collection I</h2>
+                <div class="divider"></div>
+            </div>
+            <div id="product-grid" class="grid-container"></div>
+        </main>
+
+        <section class="brands-section">
+            <h2 class="brands-title">OUR DESIGNERS</h2>
+            <div class="brands-grid">
+                <button class="brand-btn" onclick="openBrand('adidas')" style="background-image: url('ССЫЛКА_АДИДАС')">
+                    <span>Adidas</span>
+                </button>
+                <button class="brand-btn" onclick="openBrand('margiela')" style="background-image: url('ССЫЛКА_МАРЖЕЛА')">
+                    <span>Maison Margiela</span>
+                </button>
+                <button class="brand-btn" onclick="openBrand('erd')" style="background-image: url('ССЫЛКА_ERD')">
+                    <span>Enfants Riches Déprimés</span>
+                </button>
+                <button class="brand-btn" onclick="openBrand('balenciaga')" style="background-image: url('ССЫЛКА_БАЛЕНСИАГА')">
+                    <span>Balenciaga</span>
+                </button>
+            </div>
+        </section>
+
+       <section class="about-section">
+    <div class="about-container">
+        <h2 class="about-title">About Us</h2>
+        <div class="about-content">
+            <p class="about-text">
+                <strong>ANLVX</strong> — это больше, чем точка продаж. Это кураторский проект, рожденный на пересечении темной эстетики, высокого портновского искусства и бескомпромиссного уличного стиля. <br><br>
+                Мы не следуем трендам — мы ищем вещи с душой и историей. Каждое изделие в наших коллекциях отобрано вручную. Мы верим, что одежда — это броня, отражающая внутренний мир, интеллект и силу того, кто её носит.
+            </p>
+            <div class="about-motto">«Even God can bleed»</div>
+        </div>
+    </div>
+</section>
+
+        <div id="product-modal" class="modal">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div class="modal-content">
+                <div class="modal-images">
+                    <img src="" id="modal-img-1">
+                    <img src="" id="modal-img-2">
+                </div>
+                <div class="modal-info">
+                    <span class="modal-brand" id="modal-brand"></span>
+                    <h2 class="modal-name" id="modal-name"></h2>
+                    <p class="modal-price" id="modal-price"></p>
+                    <div class="modal-desc" id="modal-desc"></div>
+                    <button class="add-to-cart-btn" id="modal-add-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-footer">
+                <div class="total-price">Total: <span id="cart-total">$0.00</span></div>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+        </div>
+
+        <div id="brand-overlay" class="brand-overlay">
+            <div id="brand-bg-image" class="brand-bg-image"></div>
+            <button class="close-brand" onclick="closeBrand()">&times;</button>
+            <div class="brand-content">
+                <h1 id="brand-title-display">BRAND NAME</h1>
+                <p id="brand-desc-display" class="brand-description"></p>
+                <button class="brand-shop-btn">View Collection</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay"></div>
+
+       <footer>
+
+    <div class="footer-left">
+
+        <span>с.Урвань Карадановых 67</span>
+
+    </div>
+
+    <div class="footer-center">
+        <span>&copy; 2025 Anlvx Shop</span>
+    </div>
+
+    <div class="footer-right">
+        <a href="https://t.me/Anlovx" target="_blank" class="footer-tg">Telegram-Anlovx</a>
+    </div>
+</footer>
+    </div> <audio id="bg-music" loop>
+        <source src="https://archive.org/download/radiohead-everything-in-its-right-place/Radiohead%20-%20Everything%20In%20Its%20Right%20Place.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
